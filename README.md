@@ -24,7 +24,9 @@ Paket statis siap dipasang di GitHub Pages, Vercel Static, Netlify, atau hosting
 ## Catatan teknis
 - Musik memerlukan interaksi pengguna untuk mulai diputar karena kebijakan autoplay browser.
 - Audio memakai `preload="none"` agar tidak mengunduh musik sebelum dibutuhkan.
-- Sampul menampilkan animasi surat dan halaman memakai sakura canvas yang dijeda ketika tab tidak aktif; animasi dekoratif mengikuti preferensi `prefers-reduced-motion`.
+- Background memakai gradien champagne transparan, ilustrasi dahan sakura inline di sudut, dan kelopak canvas berlapis yang dijeda ketika tab tidak aktif.
+- Panel undangan memakai glassmorphism dengan kontras teks terjaga; reveal teks bertahap dan ornamen mengikuti preferensi `prefers-reduced-motion`.
+- Ritme section dan kartu memakai ukuran responsif; galeri mempertahankan rasio foto 3:4 pada ponsel dan desktop.
 - Galeri foto memakai bingkai rasio 3:4 dan lightbox dengan navigasi tombol, swipe, serta tombol Escape.
 - Tata letak menyesuaikan area aman ponsel dan layar pendek; isi surat dapat digulir bila tinggi layar tidak mencukupi.
 - RSVP membuka WhatsApp dengan teks terisi; pengunjung tetap menekan tombol kirim di WhatsApp.
