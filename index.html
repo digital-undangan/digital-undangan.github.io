@@ -13,7 +13,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23102c25'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='22' fill='%23f0dfb0'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
   <style>
     :root{--forest:#102c25;--forest2:#183d32;--forest3:#244b3e;--gold:#d8bd7b;--gold2:#f0dfb0;--cream:#f7f2e8;--muted:#c9c2b1;--rose:#a96868;--line:rgba(216,189,123,.35);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',Arial,sans-serif;--arab:'Amiri',serif;--ease:cubic-bezier(.2,.75,.25,1)}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--forest);color:var(--cream);font-family:var(--sans);overflow-x:hidden}body.locked{overflow:hidden}a{color:inherit}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}::selection{background:var(--gold);color:var(--forest)}
@@ -155,6 +155,51 @@
       .hero-inner>.eyebrow.reveal,.hero-inner>h1.reveal,.hero-inner>.intro.reveal,.couple-grid .person:nth-child(n){transition-delay:0s}
     }
   </style>
+  <style>
+    .section-head{margin-bottom:clamp(34px,6vw,58px)}
+    .section-head h2{letter-spacing:-.025em}
+    .memory-photo{margin:0;padding:clamp(7px,1.1vw,10px);border-radius:24px 24px 8px 8px;background:rgba(255,253,249,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 55px rgba(67,48,31,.1),inset 0 1px rgba(255,255,255,.82);transition:transform .65s var(--ease),box-shadow .65s var(--ease)}
+    .memory-photo:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,.32),transparent 42%);pointer-events:none}
+    .lightbox-trigger{height:auto;aspect-ratio:3/4;border-radius:17px 17px 3px 3px;background:linear-gradient(145deg,#ede0d1,#fffdf9)}
+    .lightbox-trigger img{height:auto;aspect-ratio:3/4;object-position:center 36%;border-radius:inherit}
+    .image-skeleton{border-radius:inherit}
+    .memory-photo figcaption{padding:14px 5px 8px;font-family:'Italianno','Cormorant Garamond',cursive;font-size:2rem;font-weight:400;line-height:1.05;letter-spacing:.015em;color:#806246}
+    .portrait{border-radius:150px 150px 7px 7px;background:rgba(255,253,249,.52);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .portrait img{border-radius:140px 140px 2px 2px}
+    .person h3{font-family:'Italianno','Cormorant Garamond',cursive;font-size:clamp(2.6rem,5vw,3.8rem);font-weight:400;line-height:.95}
+    .event-card,.wish-card{border-radius:22px 22px 5px 5px;background:rgba(255,253,249,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 22px 60px rgba(67,48,31,.08),inset 0 1px rgba(255,255,255,.9)}
+    .field{border-radius:10px;background:rgba(255,253,249,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .reveal--soft{filter:blur(8px);transform:translateY(12px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+    .reveal--soft.in{filter:blur(0);transform:translateY(0)}
+    .reveal--scale{transform:translateY(12px) scale(.96)}
+    .reveal--scale.in{transform:translateY(0) scale(1)}
+    .section-head .eyebrow.reveal{transition-delay:.04s}
+    .section-head h2.reveal{transition-delay:.14s}
+    .section-head>p:not(.eyebrow).reveal{transition-delay:.24s}
+    .quote .ornament.reveal{transition-delay:.12s}
+    .quote blockquote.reveal{transition-delay:.22s}
+    .quote .translation.reveal{transition-delay:.32s}
+    .memory-photo:nth-child(1){transition-delay:.12s}
+    .memory-photo:nth-child(2){transition-delay:.22s}
+    .ornament span svg{animation:ornament-turn 22s linear infinite}
+    @keyframes ornament-turn{to{transform:rotate(360deg)}}
+    @media(hover:hover){
+      .memory-photo:hover{transform:translateY(-7px);box-shadow:0 30px 70px rgba(67,48,31,.16),inset 0 1px rgba(255,255,255,.9)}
+    }
+    @media(max-width:680px){
+      .section-head{margin-bottom:34px}
+      .memory-photo{padding:6px;border-radius:18px 18px 7px 7px}
+      .memory-photo figcaption{font-size:1.8rem}
+      .lightbox-trigger{border-radius:13px 13px 2px 2px}
+      .portrait{border-radius:120px 120px 6px 6px}
+      .portrait img{border-radius:112px 112px 2px 2px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .reveal--soft,.reveal--scale{opacity:1;filter:none;transform:none;transition:none}
+      .memory-photo,.memory-photo:hover{transform:none;transition:none}
+      .ornament span svg{animation:none}
+    }
+  </style>
 </head>
 <body class="locked">
   <svg class="svg-sprite" aria-hidden="true" focusable="false"><symbol id="sakura-divider" viewBox="0 0 32 32"><path d="M16 3.5c2.4 3.1 2.4 5.1 0 7.3-2.4-2.2-2.4-4.2 0-7.3Zm12.5 12.5c-3.1 2.4-5.1 2.4-7.3 0 2.2-2.4 4.2-2.4 7.3 0ZM16 28.5c-2.4-3.1-2.4-5.1 0-7.3 2.4 2.2 2.4 4.2 0 7.3ZM3.5 16c3.1-2.4 5.1-2.4 7.3 0-2.2 2.4-4.2 2.4-7.3 0Z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/><path d="M8 8l3 3m13-3-3 3m3 13-3-3m-13 3 3-3" stroke="currentColor" stroke-width=".8"/></symbol></svg>
@@ -188,7 +233,7 @@
     </section>
     <section class="section couple" id="mempelai">
       <div class="wrap">
-        <header class="section-head reveal"><p class="eyebrow">Two Hearts, One Promise</p><h2>Dengan segala kerendahan hati</h2><p>Kami mempersembahkan dua nama yang akan memulai perjalanan dalam satu ikatan suci.</p></header>
+        <header class="section-head"><p class="eyebrow reveal reveal--soft">Two Hearts, One Promise</p><h2 class="reveal reveal--scale">Dengan segala kerendahan hati</h2><p class="reveal reveal--soft">Kami mempersembahkan dua nama yang akan memulai perjalanan dalam satu ikatan suci.</p></header>
         <div class="couple-grid">
           <article class="person reveal"><figure class="portrait"><img src="assets/rizu.webp" alt="Potret Rizu Zaman" width="1152" height="1536" fetchpriority="high" decoding="async"></figure><h3>Rizu Zaman</h3><p>Putra dari</p><p class="gold">Burhanudin</p></article>
           <div class="ampersand reveal" aria-hidden="true">&amp;</div>
@@ -198,11 +243,11 @@
       </div>
     </section>
     <section class="section quote pattern">
-      <div class="wrap reveal"><p class="eyebrow">A Promise of a Lifetime</p><div class="ornament"><span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#sakura-divider"></use></svg></span></div><blockquote>“Bungong jeumpa meubee that mangat. Meunan cit hatee kamoe nyang gumbira. Meunyo neulangkah rayeuk that berkat, keu jumeu linto ngon dara baro nyang mulia.”</blockquote><p class="translation">SEBUAH DOA DAN KEBAHAGIAAN DALAM ADAT DAN CINTA ACEH</p></div>
+      <div class="wrap"><p class="eyebrow reveal reveal--soft">A Promise of a Lifetime</p><div class="ornament reveal reveal--scale"><span><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#sakura-divider"></use></svg></span></div><blockquote class="reveal reveal--soft">“Bungong jeumpa meubee that mangat. Meunan cit hatee kamoe nyang gumbira. Meunyo neulangkah rayeuk that berkat, keu jumeu linto ngon dara baro nyang mulia.”</blockquote><p class="translation reveal reveal--soft">SEBUAH DOA DAN KEBAHAGIAAN DALAM ADAT DAN CINTA ACEH</p></div>
     </section>
     <section class="section event" id="acara">
       <div class="wrap">
-        <header class="section-head reveal"><p class="eyebrow">Save the Date</p><h2>Hari Istimewa Kami</h2><p>Dengan memohon ridha dan keberkahan Allah SWT.</p></header>
+        <header class="section-head"><p class="eyebrow reveal reveal--soft">Save the Date</p><h2 class="reveal reveal--scale">Hari Istimewa Kami</h2><p class="reveal reveal--soft">Dengan memohon ridha dan keberkahan Allah SWT.</p></header>
         <div class="event-card reveal"><p class="eyebrow">The Wedding Celebration</p><p class="event-date">Jumat, 01 Januari 2027</p><p class="event-hijri">23 RAJAB 1448 H</p><span class="status" id="event-status">Acara telah berlangsung</span>
           <div class="event-info"><div class="info"><div class="symbol" aria-hidden="true">◷</div><p class="eyebrow">Waktu</p><h3>08.00 WIB</h3><p>Jumat pagi</p></div><div class="info"><div class="symbol" aria-hidden="true">⌖</div><p class="eyebrow">Tempat</p><h3>Gampong Alue Papeun</h3><p>Kec. Nisam Antara, Kabupaten Aceh Utara, Aceh</p></div></div>
           <a class="btn maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Gampong+Alue+Papeun+Nisam+Antara+Aceh+Utara" target="_blank" rel="noopener noreferrer">Lihat Petunjuk Lokasi ↗</a>
@@ -210,7 +255,7 @@
       </div>
     </section>
     <section class="section memory" id="galeri">
-      <div class="wrap"><header class="section-head reveal"><p class="eyebrow">A Little Glimpse of Us</p><h2>Our Portraits</h2><p>Dua perjalanan, satu tujuan, dan doa yang menyertai setiap langkah.</p></header>
+      <div class="wrap"><header class="section-head"><p class="eyebrow reveal reveal--soft">A Little Glimpse of Us</p><h2 class="reveal reveal--scale">Potret Kami</h2><p class="reveal reveal--soft">Dua perjalanan, satu tujuan, dan doa yang menyertai setiap langkah.</p></header>
         <div class="memory-grid"><figure class="memory-photo reveal"><button class="lightbox-trigger" type="button" data-lightbox-index="0" aria-label="Perbesar foto Rizu Zaman"><img src="assets/rizu.webp" alt="Potret Rizu Zaman" width="1152" height="1536" loading="lazy" decoding="async"><span class="image-skeleton" aria-hidden="true"></span></button><figcaption>Rizu Zaman</figcaption></figure><figure class="memory-photo reveal"><button class="lightbox-trigger" type="button" data-lightbox-index="1" aria-label="Perbesar foto Mega Apriliani"><img src="assets/mega.webp" alt="Potret Mega Apriliani" width="1152" height="1536" loading="lazy" decoding="async"><span class="image-skeleton" aria-hidden="true"></span></button><figcaption>Mega Apriliani</figcaption></figure></div>
       </div>
     </section>
