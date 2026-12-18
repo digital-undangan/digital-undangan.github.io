@@ -23,6 +23,8 @@ Paket statis siap dipasang di GitHub Pages, Vercel Static, Netlify, atau hosting
 
 ## Catatan teknis
 - Musik memerlukan interaksi pengguna untuk mulai diputar karena kebijakan autoplay browser.
+- Sampul undangan menampilkan animasi surat yang terangkat dari amplop dengan kelopak dekoratif; animasi otomatis mengikuti preferensi `prefers-reduced-motion`.
+- Tata letak menyesuaikan area aman ponsel dan layar pendek; isi surat dapat digulir bila tinggi layar tidak mencukupi.
 - RSVP membuka WhatsApp dengan teks terisi; pengunjung tetap menekan tombol kirim di WhatsApp.
 - Nama tamu diambil dari parameter URL `?to=` dan ditampilkan sebagai teks, bukan HTML.
 - Tidak ada backend, database, analytics, atau penyimpanan RSVP. Pesan diteruskan langsung ke WhatsApp.

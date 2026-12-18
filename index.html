@@ -10,6 +10,7 @@
   <meta property="og:description" content="Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk menjadi bagian dari hari istimewa kami.">
   <meta property="og:image" content="assets/mega.webp">
   <title>Rizu Zaman &amp; Mega Apriliani — Wedding Invitation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23102c25'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='22' fill='%23f0dfb0'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,12 +30,49 @@
     footer{padding:65px 20px 95px;text-align:center;background:#081b16;border-top:1px solid var(--line)}footer .brand{font:500 2.3rem var(--serif);color:var(--gold2)}footer p{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:2}.music{position:fixed;z-index:12;left:22px;bottom:calc(22px + env(safe-area-inset-bottom));width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;background:#102c25ed;color:var(--gold2);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 25px #0004}.music.show{display:grid}.music.playing{animation:musicpulse 2s infinite}@keyframes musicpulse{50%{box-shadow:0 0 0 7px #d8bd7b18,0 8px 25px #0004}}.music svg{width:18px;height:18px;fill:currentColor}.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
     @media(max-width:680px){.section{padding:82px 0}.wrap{width:min(100% - 34px,1100px)}.hero{min-height:94svh;padding:100px 0 70px}.hero:before{inset:12px}.hero:after{inset:19px}.couple-grid{grid-template-columns:1fr;gap:18px}.person{max-width:300px;margin:auto}.portrait{width:min(240px,72vw);margin-bottom:18px}.ampersand{font-size:3.3rem;line-height:.8}.family-note{margin-top:35px}.event-info{grid-template-columns:1fr;gap:14px;margin:28px auto}.info{padding:20px 12px}.memory-grid{gap:12px}.memory-photo{padding:5px}.memory-photo figcaption{font-size:1.1rem}.cover{padding:48px 24px 42px}.opening:before{inset:10px}.opening:after{inset:17px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+    html{scroll-padding-top:calc(20px + env(safe-area-inset-top))}
+    body{overflow-x:clip}
+    .opening{min-height:100svh;min-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:max(22px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 12%,#315545 0%,#183b30 40%,var(--forest) 72%,#091b17 100%)}
+    .opening:before,.opening:after{z-index:3}
+    .opening-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .opening-atmosphere span{position:absolute;top:-8%;width:13px;height:20px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#f0dfb0cc,#bd8d5799);box-shadow:0 0 22px #f0dfb055;opacity:0;animation:petal-drift 14s linear infinite}
+    .opening-atmosphere span:nth-child(1){left:12%;animation-delay:-2s}
+    .opening-atmosphere span:nth-child(2){left:34%;width:9px;height:15px;animation-delay:-9s;animation-duration:17s}
+    .opening-atmosphere span:nth-child(3){left:59%;width:11px;height:17px;animation-delay:-5s;animation-duration:16s}
+    .opening-atmosphere span:nth-child(4){left:78%;width:8px;height:13px;animation-delay:-12s;animation-duration:18s}
+    .opening-atmosphere span:nth-child(5){left:91%;animation-delay:-7s}
+    @keyframes petal-drift{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(0)}12%{opacity:.55}82%{opacity:.35}100%{opacity:0;transform:translate3d(42px,112vh,0) rotate(420deg)}}
+    .envelope{position:absolute;z-index:1;top:calc(50% + 48px);left:50%;width:min(510px,calc(100vw - 42px));height:clamp(200px,32vh,290px);transform:translateX(-50%);border:1px solid #e6ca82aa;border-radius:5px;background:linear-gradient(145deg,#bd9458,#8e6638 65%,#74512e);box-shadow:0 28px 75px #030e0b99;pointer-events:none}
+    .envelope:before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:62%;transform-origin:top center;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(150deg,#eed9a3,#c49b5b 78%);filter:drop-shadow(0 3px 4px #402e1e66);transition:transform .75s cubic-bezier(.2,.7,.25,1);backface-visibility:hidden}
+    .envelope:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);background:linear-gradient(135deg,#a77b45,#d0aa69 52%,#926a3d);opacity:.88}
+    .envelope span{position:absolute;z-index:3;top:48%;left:50%;display:grid;place-items:center;width:34px;height:34px;transform:translate(-50%,-50%);border:1px solid #f1dfae;border-radius:50%;background:#812f36;color:#f8e7bd;font-size:.95rem;box-shadow:0 3px 8px #3b211c77}
+    .cover{z-index:2;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 44px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #d5bd85;background-color:#f6f0e2;background-image:linear-gradient(115deg,#ffffff48,transparent 42%),radial-gradient(ellipse at 8% 12%,#d1bd8b22 0%,transparent 42%),radial-gradient(ellipse at 88% 85%,#d1bd8b1c 0%,transparent 38%);box-shadow:0 28px 80px #06140fcc;color:#284338;scrollbar-width:thin}
+    .cover h1{color:#284338}
+    .cover .arabic{color:#a37a37}
+    .cover .eyebrow,.cover .ornament{color:#9a773c}
+    .cover .to{color:#786e5a}
+    .cover .guest{color:#315344}
+    .cover .poem{color:#756b5a}
+    .cover:before,.cover:after{color:#a37a37}
+    .opening.is-opening .envelope:before{transform:rotateX(180deg)}
+    .opening.is-opening .cover{animation:letter-lift .9s cubic-bezier(.2,.75,.25,1) both;transform-origin:50% 100%}
+    @keyframes letter-lift{0%{transform:translateY(0) rotateX(0) scale(1)}55%{transform:translateY(-42px) rotateX(6deg) scale(1.015)}100%{transform:translateY(-82px) rotateX(0) scale(1.02)}}
+    .main{position:relative;z-index:1}
+    .hero{background-size:150% 150%,100% 100%;animation:hero-glow 26s ease-in-out infinite}
+    @keyframes hero-glow{0%,100%{background-position:50% 50%,0 0}50%{background-position:58% 42%,0 0}}
+    .music{right:max(16px,env(safe-area-inset-right));left:auto;top:max(18px,env(safe-area-inset-top));bottom:auto;width:50px;height:50px}
+    @media(max-width:680px){.opening{padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}.cover{padding:clamp(30px,8vh,48px) 22px clamp(28px,7vh,42px)}.cover .arabic{font-size:clamp(1.65rem,8vw,2rem);margin-bottom:14px}.cover h1{font-size:clamp(2rem,10vw,3rem)}.cover .poem{font-size:clamp(1.05rem,5vw,1.25rem);margin:18px auto 24px}.cover .to{margin-top:20px}.envelope{top:calc(50% + 42px);width:calc(100vw - 34px)}.hero{animation-duration:32s}.memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-height:720px){.opening{place-items:start center}.cover{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px);padding-top:27px;padding-bottom:27px}.cover .arabic{font-size:1.55rem;margin-bottom:8px}.cover h1{font-size:clamp(1.9rem,8vw,2.7rem);margin:11px 0}.cover .ornament{margin:14px auto}.cover .to{margin-top:14px}.cover .poem{margin:14px auto 18px;font-size:1.08rem}.envelope{top:calc(50% + 28px)}}
+    @media(max-width:360px){.cover{padding-right:17px;padding-left:17px}.opening:before{inset:9px}.opening:after{inset:15px}.hero h1{font-size:clamp(2.2rem,10vw,2.5rem)}.date-line{gap:9px!important;letter-spacing:.13em!important}.date-line:before,.date-line:after{width:26px}}
+    @media(prefers-reduced-motion:reduce){.opening-atmosphere span{animation:none;opacity:.12}.hero{animation:none}.opening.is-opening .cover{animation:none;transform:translateY(-20px)}.envelope:before{transition:none}}
   </style>
 </head>
 <body class="locked">
   <div class="grain" aria-hidden="true"></div><div class="topline" id="progress"></div>
   <audio id="wedding-audio" loop preload="none"><source src="assets/musik.mp3" type="audio/mpeg"></audio>
   <div class="opening pattern" id="opening" role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <div class="opening-atmosphere" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="envelope" aria-hidden="true"><span>✦</span></div>
     <div class="cover">
       <p class="arabic" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
       <p class="eyebrow">The Wedding Invitation</p>
@@ -45,8 +83,8 @@
       <button class="btn" id="open-invitation" type="button"><span aria-hidden="true">✉</span> Buka Undangan</button>
     </div>
   </div>
-  <main class="main" id="main">
-    <section class="hero pattern" id="home">
+  <main class="main" id="main" inert>
+    <section class="hero pattern" id="home" tabindex="-1">
       <div class="hero-inner">
         <p class="arabic" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
         <p class="eyebrow">Dengan Memohon Rahmat Allah SWT</p>
@@ -115,15 +153,23 @@
       else status.textContent = 'Alhamdulillah · Acara telah berlangsung';
 
       let opened = false;
+      openButton.focus({ preventScroll: true });
       openButton.addEventListener('click', async () => {
         if (opened) return;
         opened = true;
+        opening.classList.add('is-opening');
+        audio.play().then(() => setMusicState(true)).catch(() => setMusicState(false));
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          await new Promise(resolve => window.setTimeout(resolve, 900));
+        }
         opening.classList.add('closed');
+        opening.setAttribute('aria-modal', 'false');
+        opening.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('locked');
+        main.inert = false;
         main.classList.add('ready');
         musicButton.classList.add('show');
-        try { await audio.play(); setMusicState(true); }
-        catch (_) { setMusicState(false); }
+        $('#home').focus({ preventScroll: true });
         observeSections();
       });
 
