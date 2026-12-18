@@ -3,7 +3,7 @@
 Paket statis siap dipasang di GitHub Pages, Vercel Static, Netlify, atau hosting HTML biasa.
 
 ## Struktur
-- `index.html` — halaman undangan, styling responsif, interaksi, dan RSVP WhatsApp.
+- `index.html` — halaman undangan bertema luxury editorial, styling responsif, interaksi, galeri lightbox, dan RSVP WhatsApp.
 - `assets/rizu.webp` — foto Rizu (hasil optimasi dari foto yang diberikan).
 - `assets/mega.webp` — foto Mega (hasil optimasi dari foto yang diberikan).
 - `assets/musik.mp3` — musik yang diberikan, diputar setelah pengunjung menekan tombol Buka Undangan.
@@ -23,7 +23,9 @@ Paket statis siap dipasang di GitHub Pages, Vercel Static, Netlify, atau hosting
 
 ## Catatan teknis
 - Musik memerlukan interaksi pengguna untuk mulai diputar karena kebijakan autoplay browser.
-- Sampul undangan menampilkan animasi surat yang terangkat dari amplop dengan kelopak dekoratif; animasi otomatis mengikuti preferensi `prefers-reduced-motion`.
+- Audio memakai `preload="none"` agar tidak mengunduh musik sebelum dibutuhkan.
+- Sampul menampilkan animasi surat dan halaman memakai sakura canvas yang dijeda ketika tab tidak aktif; animasi dekoratif mengikuti preferensi `prefers-reduced-motion`.
+- Galeri foto memakai bingkai rasio 3:4 dan lightbox dengan navigasi tombol, swipe, serta tombol Escape.
 - Tata letak menyesuaikan area aman ponsel dan layar pendek; isi surat dapat digulir bila tinggi layar tidak mencukupi.
 - RSVP membuka WhatsApp dengan teks terisi; pengunjung tetap menekan tombol kirim di WhatsApp.
 - Nama tamu diambil dari parameter URL `?to=` dan ditampilkan sebagai teks, bukan HTML.
