@@ -26,6 +26,7 @@ Paket statis siap dipasang di GitHub Pages, Vercel Static, Netlify, atau hosting
 - Audio memakai `preload="none"` agar tidak mengunduh musik sebelum dibutuhkan.
 - Background memakai gradien champagne transparan, ilustrasi dahan sakura inline di sudut, dan kelopak canvas berlapis yang dijeda ketika tab tidak aktif.
 - Panel undangan memakai glassmorphism dengan kontras teks terjaga; reveal teks bertahap dan ornamen mengikuti preferensi `prefers-reduced-motion`.
+- Navigasi mengambang transparan menyediakan akses cepat ke bagian undangan, menyesuaikan posisi untuk penggunaan satu tangan di ponsel, dan menandai bagian yang sedang dibaca.
 - Ritme section dan kartu memakai ukuran responsif; galeri mempertahankan rasio foto 3:4 pada ponsel dan desktop.
 - Galeri foto memakai bingkai rasio 3:4 dan lightbox dengan navigasi tombol, swipe, serta tombol Escape.
 - Tata letak menyesuaikan area aman ponsel dan layar pendek; isi surat dapat digulir bila tinggi layar tidak mencukupi.

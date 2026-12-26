@@ -262,6 +262,32 @@
       .music.playing:after,.image-skeleton{animation:none}
     }
   </style>
+  <style>
+    html{scroll-padding-top:calc(88px + env(safe-area-inset-top))}
+    .site-nav{position:fixed;z-index:11;top:max(14px,env(safe-area-inset-top));left:50%;right:auto;width:min(1100px,calc(100% - 132px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:50px;padding:6px 9px 6px 20px;border:1px solid rgba(184,146,90,.25);border-radius:999px;background:rgba(255,253,249,.78);box-shadow:0 8px 28px rgba(55,40,27,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .site-nav__brand{flex:none;color:#49382d;font:500 1.25rem/1 var(--serif);text-decoration:none;white-space:nowrap}
+    .site-nav__links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2vw,28px);margin:0;padding:0;list-style:none}
+    .site-nav a{color:#6c6159;text-decoration:none;transition:color .2s,background-color .2s}
+    .site-nav__link{display:inline-flex;align-items:center;min-height:38px;padding:0 9px;border-radius:999px;font-size:.68rem;letter-spacing:.08em}
+    .site-nav a:hover,.site-nav a:focus-visible,.site-nav a[aria-current="location"]{color:#704d31}
+    .site-nav a[aria-current="location"]{background:rgba(184,146,90,.13)}
+    .site-nav__cta{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border:1px solid rgba(184,146,90,.38);border-radius:999px;color:#704d31!important;font-size:.66rem;font-weight:500;letter-spacing:.08em}
+    .site-nav__cta:hover,.site-nav__cta:focus-visible{background:rgba(184,146,90,.13)}
+    @media(min-width:681px) and (max-width:900px){.site-nav{left:18px;right:112px;width:auto;transform:none}}
+    @media(max-width:680px){
+      html{scroll-padding-top:20px}
+      .site-nav{top:auto;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));width:auto;transform:none;justify-content:center;min-height:58px;padding:6px;border-radius:22px;background:rgba(255,253,249,.9);box-shadow:0 8px 28px rgba(55,40,27,.14)}
+      .site-nav__brand{display:none}
+      .site-nav__links{width:100%;justify-content:space-around;gap:2px}
+      .site-nav__link{position:relative;justify-content:center;min-width:60px;min-height:44px;padding:0 8px;font-size:.62rem;letter-spacing:.04em}
+      .site-nav__cta{min-height:44px;padding:0 11px;font-size:.61rem;letter-spacing:.02em}
+      .site-nav a[aria-current="location"]:after{position:absolute;right:0;bottom:3px;left:0;width:4px;height:4px;margin:auto;border-radius:50%;background:#a77e49;content:""}
+      .site-nav__cta[aria-current="location"]:after{display:none}
+      .music{top:max(18px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));bottom:auto}
+      footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+    }
+    @media(prefers-reduced-motion:reduce){.site-nav a{transition:none}}
+  </style>
 </head>
 <body class="locked">
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -303,6 +329,15 @@
     </div>
   </div>
   <main class="main" id="main" inert>
+    <nav class="site-nav" aria-label="Navigasi undangan">
+      <a class="site-nav__brand" href="#home" aria-label="Rizu dan Mega, kembali ke awal">Rizu <i>&amp;</i> Mega</a>
+      <ul class="site-nav__links">
+        <li><a class="site-nav__link" href="#mempelai">Mempelai</a></li>
+        <li><a class="site-nav__link" href="#acara">Acara</a></li>
+        <li><a class="site-nav__link" href="#galeri">Galeri</a></li>
+        <li><a class="site-nav__cta" href="#ucapan">Kirim Ucapan</a></li>
+      </ul>
+    </nav>
     <section class="hero pattern" id="home" tabindex="-1">
       <div class="hero-inner">
         <p class="arabic reveal reveal--soft" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
@@ -564,6 +599,23 @@
           if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
         }), { threshold: .12, rootMargin: '0px 0px -35px 0px' });
         items.forEach(el => observer.observe(el));
+        const navigationLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+        const sections = navigationLinks
+          .map(link => document.querySelector(link.getAttribute('href')))
+          .filter(section => section && section.id !== 'home');
+        const visibility = new Map(sections.map(section => [section, false]));
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => visibility.set(entry.target, entry.isIntersecting));
+          const activeSection = Array.from(visibility)
+            .filter(([, isVisible]) => isVisible)
+            .map(([section]) => section);
+          navigationLinks.forEach(link => {
+            const isCurrent = activeSection.some(section => link.hash === `#${section.id}`);
+            if (isCurrent) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }, { threshold: .1, rootMargin: '-15% 0px -65% 0px' });
+        sections.forEach(section => sectionObserver.observe(section));
       }
       const progress = $('#progress');
       let ticking = false;
