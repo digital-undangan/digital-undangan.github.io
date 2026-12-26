@@ -19,13 +19,16 @@ Paket statis siap dipasang di GitHub Pages, Vercel Static, Netlify, atau hosting
 - Nomor WhatsApp RSVP diperbarui sesuai konfirmasi: `+62 895-3283-23138` (format tautan WhatsApp: `62895328323138`). Pastikan nomor tersebut aktif dan terdaftar di WhatsApp.
 - Lokasi dipertahankan: Gampong Alue Papeun, Kec. Nisam Antara, Kabupaten Aceh Utara, Aceh. Periksa pin Google Maps sebelum publikasi.
 - Nama orang tua dipertahankan sesuai data sumber: Burhanudin dan Sugandi (Alm). Verifikasi ejaan dan format keluarga.
-- Teks Aceh dipertahankan dari materi sumber; mohon validasi ejaan/bahasa dengan keluarga sebelum publikasi.
+- Puisi dan kutipan Aceh dipertahankan dari materi sumber; sambutan serta doa Sunda lemes ditambahkan. Mohon validasi ejaan, ragam bahasa, dan kecocokan tutur Aceh maupun Sunda dengan keluarga sebelum publikasi.
 
 ## Catatan teknis
 - Musik memerlukan interaksi pengguna untuk mulai diputar karena kebijakan autoplay browser.
 - Audio memakai `preload="none"` agar tidak mengunduh musik sebelum dibutuhkan.
 - Background memakai gradien champagne transparan, ilustrasi dahan sakura inline di sudut, dan kelopak canvas berlapis yang dijeda ketika tab tidak aktif.
-- Panel undangan memakai glassmorphism dengan kontras teks terjaga; reveal teks bertahap dan ornamen mengikuti preferensi `prefers-reduced-motion`.
+- Permukaan panel editorial memakai warna porselen transparan ringan dengan kontras teks terjaga; reveal bertahap dan animasi menghormati preferensi `prefers-reduced-motion`.
+- Kanvas sakura memakai jumlah partikel adaptif (8–22), dijeda saat tab tersembunyi, dan dimatikan saat reduced motion aktif.
+- Sambutan pembuka memadukan Aceh dan Sunda; hitung mundur menuju waktu acara beralih ke status acara telah berlangsung setelah waktunya lewat.
+- Tombol acara menyediakan salin alamat, Google Maps, dan unduhan kalender `.ics`; formulir RSVP menampilkan pratinjau serta pilihan sapaan sebelum membuka WhatsApp.
 - Navigasi mengambang transparan menyediakan akses cepat ke bagian undangan, menyesuaikan posisi untuk penggunaan satu tangan di ponsel, dan menandai bagian yang sedang dibaca.
 - Ritme section dan kartu memakai ukuran responsif; galeri mempertahankan rasio foto 3:4 pada ponsel dan desktop.
 - Galeri foto memakai bingkai rasio 3:4 dan lightbox dengan navigasi tombol, swipe, serta tombol Escape.
