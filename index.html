@@ -423,6 +423,31 @@
       .opening.is-opening .cover{animation:none;transform:none}
       .envelope:before,.envelope span{transition:none}
     }
+  
+    /* ===== MOBILE LAYOUT LOCK: opening & cover (tambahan, kode asli tetap utuh) ===== */
+    .opening{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;overflow:hidden;height:100vh;height:100dvh;min-height:0}
+    .opening>.cover{min-width:0;min-height:0;max-width:480px;width:100%;max-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .cover .guest,.cover .poem,.cover .sunda-welcome{overflow-wrap:anywhere}
+    /* Ponsel: jarak dan ukuran mengikuti tinggi layar */
+    @media(max-width:680px) and (min-height:721px){
+      .opening>.cover{padding-top:clamp(14px,2.2vh,22px);padding-bottom:clamp(20px,3vh,28px)}
+      .cover .opening-birds{height:clamp(56px,9vh,88px)}
+      .cover .ornament{margin:clamp(6px,1.3vh,12px) auto}
+    }
+    /* Layar pendek: tombol "Buka Undangan" selalu terlihat */
+    @media(max-height:720px){
+      .opening>.cover{padding-top:10px;padding-bottom:14px}
+      .cover .opening-birds{height:clamp(38px,8vh,58px)}
+      .cover .cover-crest{width:clamp(34px,6vh,42px);height:clamp(34px,6vh,42px)}
+      .cover>#open-invitation{position:sticky;bottom:0;z-index:3;flex-shrink:0;box-shadow:0 8px 0 12px var(--paper-elevated),inset 0 0 0 2px rgba(255,255,255,.24)}
+    }
+    /* Landscape ponsel */
+    @media(max-height:500px){
+      .opening{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+      .cover .opening-birds{height:36px}
+      .cover>.arabic{font-size:1.2rem}
+      .cover h1{font-size:1.8rem;margin:3px 0 5px}
+    }
   </style>
 </head>
 <body class="locked">
