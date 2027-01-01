@@ -25,6 +25,7 @@ Paket statis siap dipasang di GitHub Pages, Vercel Static, Netlify, atau hosting
 - Musik memerlukan interaksi pengguna untuk mulai diputar karena kebijakan autoplay browser.
 - Audio memakai `preload="none"` agar tidak mengunduh musik sebelum dibutuhkan.
 - Background memakai gradien champagne transparan, ilustrasi dahan sakura inline di sudut, dan kelopak canvas berlapis yang dijeda ketika tab tidak aktif.
+- Pembukaan memakai palet blush pink, porselen, dan champagne yang selaras dengan isi undangan; ornamen merpati SVG berlapis detail bulu bergerak lembut tanpa aset eksternal.
 - Permukaan panel editorial memakai warna porselen transparan ringan dengan kontras teks terjaga; reveal bertahap dan animasi menghormati preferensi `prefers-reduced-motion`.
 - Kanvas sakura memakai jumlah partikel adaptif (8–22), dijeda saat tab tersembunyi, dan dimatikan saat reduced motion aktif.
 - Sambutan pembuka memadukan Aceh dan Sunda; hitung mundur menuju waktu acara beralih ke status acara telah berlangsung setelah waktunya lewat.
@@ -32,7 +33,7 @@ Paket statis siap dipasang di GitHub Pages, Vercel Static, Netlify, atau hosting
 - Navigasi mengambang transparan menyediakan akses cepat ke bagian undangan, menyesuaikan posisi untuk penggunaan satu tangan di ponsel, dan menandai bagian yang sedang dibaca.
 - Ritme section dan kartu memakai ukuran responsif; galeri mempertahankan rasio foto 3:4 pada ponsel dan desktop.
 - Galeri foto memakai bingkai rasio 3:4 dan lightbox dengan navigasi tombol, swipe, serta tombol Escape.
-- Tata letak menyesuaikan area aman ponsel dan layar pendek; isi surat dapat digulir bila tinggi layar tidak mencukupi.
+- Layar pembuka terkunci pada viewport agar halaman di belakangnya tidak bergeser; kartu menyesuaikan area aman ponsel dan dapat digulir sendiri pada layar pendek dengan tombol buka tetap mudah dijangkau.
 - RSVP membuka WhatsApp dengan teks terisi; pengunjung tetap menekan tombol kirim di WhatsApp.
 - Nama tamu diambil dari parameter URL `?to=` dan ditampilkan sebagai teks, bukan HTML.
 - Tidak ada backend, database, analytics, atau penyimpanan RSVP. Pesan diteruskan langsung ke WhatsApp.
